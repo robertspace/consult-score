@@ -1,6 +1,6 @@
 # Consult Score — chấm chất lượng tin nhắn tư vấn
 
-PhoBERT (`vinai/phobert-base`) fine-tune để chấm **một tin nhắn của nhân viên tư vấn** theo thang 1–5. Chạy local trên CPU, phục vụ qua API FastAPI ở cổng `8104`.
+Model chấm chất lượng **một tin nhắn của nhân viên tư vấn** theo thang 1–5: lịch sự, đúng trọng tâm, có hướng xử lý hay cộc lốc, đẩy việc, xúc phạm khách. Chạy local trên CPU, phục vụ qua API FastAPI ở cổng `8104`.
 
 | Điểm | Nhãn |
 | --- | --- |
@@ -9,15 +9,6 @@ PhoBERT (`vinai/phobert-base`) fine-tune để chấm **một tin nhắn của n
 | 3 | Đạt |
 | 4 | Tốt |
 | 5 | Chuyên nghiệp |
-
-> **Trạng thái model:** repo **chưa có** `model.zip` (checkpoint đã train, ~430 MB). Khi có file, đặt vào thư mục gốc repo rồi commit bằng Git LFS (đã cấu hình sẵn trong `.gitattributes`):
->
-> ```bash
-> git lfs install
-> git add model.zip && git commit -m "feat: add trained checkpoint" && git push
-> ```
->
-> Sau đó các bước bên dưới chạy được ngay từ một bản clone mới.
 
 ## Yêu cầu
 
@@ -36,7 +27,7 @@ git clone https://github.com/robertspace/consult-score.git
 cd consult-score
 ```
 
-`model.zip` phải nặng ~430 MB. Nếu chỉ vài trăm byte, chạy `git lfs pull`.
+`model.zip` (checkpoint đã train, lưu bằng Git LFS) phải nặng ~450 MB. Nếu chỉ vài trăm byte, chạy `git lfs pull`.
 
 ### 2. Chạy server
 
@@ -160,8 +151,9 @@ Chi tiết trong `metrics.json` và `training_history.json`.
 | File | Vai trò |
 | --- | --- |
 | `server.py` | API FastAPI |
+| `model.zip` | Checkpoint `save_pretrained` (config, safetensors, tokenizer), lưu bằng Git LFS |
 | `start.bat` / `start.sh` | Cài lần đầu + chạy server local |
-| `train.py` | Train PhoBERT, lưu checkpoint tốt nhất vào `model/` |
+| `train.py` | Train lại model, lưu checkpoint tốt nhất vào `model/` |
 | `augment_dataset.py` | Gộp 3 nguồn CSV + mẫu xấu sinh tự động |
 | `seed_bad_samples.py` | Sinh mẫu chửi tục / đe doạ / quấy rối (điểm 1–2) |
 | `install.sh` / `uninstall.sh` | Tuỳ chọn: cài thành service nền (launchd / systemd) |
@@ -170,7 +162,7 @@ Chi tiết trong `metrics.json` và `training_history.json`.
 
 | Triệu chứng | Cách xử lý |
 | --- | --- |
-| `model not found` | Chưa có `model.zip` trong repo (xem mục Trạng thái model) hoặc chưa train |
+| `model not found` | Thiếu `model.zip`: clone lại với Git LFS hoặc chạy `git lfs pull` |
 | `model.zip is a Git LFS pointer` | `git lfs install && git lfs pull` |
 | Cổng 8104 bị chiếm | Windows: `netstat -ano \| findstr :8104` · macOS/Linux: `lsof -i :8104` |
 | Cài lại từ đầu | Xoá `venv/` và `model/` rồi chạy lại `start` |

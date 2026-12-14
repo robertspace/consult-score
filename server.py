@@ -3,14 +3,21 @@ FastAPI service for consult quality scoring
 """
 import os
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 import torch
 import torch.nn.functional as F
 from pathlib import Path
 
-# Initialize FastAPI
+
+class UTF8JSONResponse(JSONResponse):
+    # Without an explicit charset, Windows PowerShell 5.1 decodes Vietnamese text as Latin-1.
+    media_type = "application/json; charset=utf-8"
+
+
 app = FastAPI(
+    default_response_class=UTF8JSONResponse,
     title="Consult Score API",
     description="Đánh giá chất lượng tư vấn nhân viên (1-5 điểm)",
     version="1.0.0"
