@@ -1,14 +1,14 @@
 # Consult Score
 
-Model đánh giá chất lượng tin nhắn tư vấn của nhân viên, thang 1–5.
+Quality scoring model for customer service agent responses. It rates a single agent message on a 1–5 scale.
 
-| Điểm | 1 | 2 | 3 | 4 | 5 |
+| Score | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- |
-| Nhãn | Kém | Cần cải thiện | Đạt | Tốt | Chuyên nghiệp |
+| Label | Poor | Needs improvement | Acceptable | Good | Professional |
 
-## Chạy
+## Run
 
-Cần Python 3.10–3.12 và [Git LFS](https://git-lfs.com).
+Requires Python 3.10–3.12 and [Git LFS](https://git-lfs.com).
 
 ```bash
 git lfs install
@@ -18,7 +18,7 @@ cd consult-score
 sh start.sh      # macOS / Linux
 ```
 
-Lần đầu script tự cài thư viện và giải nén model. Server chạy ở http://localhost:8104, thử trực tiếp tại `/docs`.
+The first run installs dependencies and unpacks the model. The server listens on http://localhost:8104; try it interactively at `/docs`.
 
 ## API
 
@@ -32,11 +32,11 @@ Lần đầu script tự cài thư viện và giải nén model. Server chạy �
 { "predicted_score": 5, "predicted_label": "Chuyên nghiệp", "confidence": 0.98, "latency_ms": 110 }
 ```
 
-`GET /health` kiểm tra trạng thái.
+`GET /health` reports status. Labels in the response are returned in Vietnamese.
 
-## Train lại
+## Retrain
 
-Đặt dữ liệu CSV vào `data/` (xem `data/README.md`), rồi:
+Put the training CSV files in `data/` (see `data/README.md`), then:
 
 ```bash
 venv/bin/python augment_dataset.py
@@ -44,4 +44,4 @@ venv/bin/python train.py
 cd model && zip -r ../model.zip . && cd ..
 ```
 
-Lần train gần nhất: accuracy 0,90, lệch tối đa 1 điểm 99,8%.
+Latest run: 0.90 accuracy, 99.8% of predictions within one point.

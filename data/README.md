@@ -1,6 +1,6 @@
-Dữ liệu train (không commit):
+Training data (not committed):
 
-| File | Cột |
+| File | Columns |
 | --- | --- |
 | `data.csv` | `tin_nhan`, `diem` |
 | `customer_success_negative_agent_messages_10k.csv` | `message`, `score` |
